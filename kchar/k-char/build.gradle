@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'home.sichniy_andriy'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+application {
+    mainClass= 'home.sichniy_andriy.Main'
+}
+
+jar{
+    manifest {
+        attributes('Main-Class':'home.sichniy_andriy.Main')
+    }
+}
+
+shadowJar {
+    archiveFileName.set('k-char.jar')
+    archiveVersion.set('1.0')
+    archiveClassifier.set('all')
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+}
+
